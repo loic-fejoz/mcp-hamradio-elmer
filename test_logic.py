@@ -586,3 +586,26 @@ class TestMCPSchema:
                     assert "Optional" not in imported, (
                         "Do not use typing.Optional in server.py – use 'X | None' syntax instead"
                     )
+
+
+class TestMCPResources:
+    """Validates that MCP resources are correctly registered and accessible."""
+
+    @pytest.fixture
+    def mcp_server(self):
+        from server import mcp
+        return mcp
+
+    def test_syllabus_resource_registered(self, mcp_server):
+        """Ensure the syllabus resource is registered with the correct URI."""
+        resource = mcp_server._resource_manager._resources.get("syllabus://hamradio")
+        assert resource is not None
+        assert str(resource.uri) == "syllabus://hamradio"
+        assert "syllabus" in resource.name.lower()
+
+    def test_essential_formulas_resource_registered(self, mcp_server):
+        """Ensure the essential-formulas resource is registered."""
+        resource = mcp_server._resource_manager._resources.get("essential-formulas://rf-basics")
+        assert resource is not None
+        assert str(resource.uri) == "essential-formulas://rf-basics"
+        assert "formulas" in resource.name.lower() or "formules" in resource.name.lower()

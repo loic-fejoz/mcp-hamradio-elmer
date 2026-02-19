@@ -258,7 +258,7 @@ Réponds plutôt par : "D'après tes calculs pour le 7MHz, quelle serait l'impé
 @mcp.resource("essential-formulas://rf-basics")
 def essential_formulas() -> str:
     """
-    Returns essential RF formulas for radio amateurs (Source: f4hxn.fr).
+    Returns essential RF formulas for radio amateurs.
     """
     return """
 # FORMULES ESSENTIELLES POUR RADIOAMATEURS
@@ -297,6 +297,14 @@ def essential_formulas() -> str:
 - Gain (dB) : 10 × log₁₀(P₂ / P₁)
 - Atténuation (dB) : -10 × log₁₀(P₂ / P₁)
 """
+
+@mcp.resource("syllabus://hamradio")
+def get_syllabus() -> str:
+    """
+    Returns the amateur radio syllabus.
+    """
+    with open("HAMRADIO.md", "r", encoding="utf-8") as f:
+        return f.read()
 
 if __name__ == "__main__":
     mcp.run()

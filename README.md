@@ -14,6 +14,12 @@ Ce serveur fournit des outils de calcul RF précis et des invites pédagogiques 
 - **`toroid_calculator`** : Estime l'inductance pour des tores courants (T37-6, T50-2, FT37-43).
 - **`db_power_converter`** : Convertit la puissance entre Watts et dBm.
 - **`ohm_law`** : Résout la loi d'Ohm/Puissance pour la variable manquante ($P=UI, U=RI$).
+- **`amplifier_bias_calculator`** : Calcule les points de polarisation pour un amplificateur à transistor.
+- **`impedance_matching_network`** : Calcule les réseaux d'adaptation d'impédance (L, Pi, T).
+
+### Ressources (Resources)
+- **`syllabus`** (`syllabus://hamradio`) : Fournit le syllabus complet de l'examen radioamateur (HAREC).
+- **`essential-formulas`** (`essential-formulas://rf-basics`) : Fournit les formules RF essentielles.
 
 ### Invites (Prompts)
 - **`socratic_prompt`** : Fournit une invite système pour guider l'IA à adopter un rôle de mentor socratique.
@@ -95,4 +101,5 @@ Une fois configuré, vous pouvez demander à votre LLM :
 - "Aide-moi à concevoir un filtre passe-bas pour 7 MHz."
 - "Quelle est la réactance d'une bobine de 10uH à 14 MHz ?"
 - "Si j'ai 100W, combien cela fait-il en dBm ?"
+- "Elmer, aide-moi à réviser pour l'examen radioamateur." (Utilisera la ressource `syllabus`)
 - "Active le mode Elmer pour m'apprendre les circuits résonants." (Utilisera le `socratic_prompt`)
