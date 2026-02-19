@@ -1,0 +1,347 @@
+def electronic_schematic_generator_logic(
+    circuit_type: str,
+    components: dict | None = None,
+    labels: bool = True
+) -> str:
+    """
+    Generates ASCII art schematics for common electronic circuits.
+    
+    Used by the Socratic agent to create visual representations of circuits
+    for teaching and exercise creation.
+
+    Args:
+        circuit_type: Type of circuit to generate
+        components: Dictionary of component values (optional)
+        labels: Whether to include component labels and values
+        
+    Returns:
+        ASCII art schematic with optional component labels
+    """
+    if circuit_type not in [
+        "resistor_divider", "common_emitter_amp", "common_collector_amp",
+        "common_base_amp", "lc_oscillator", "low_pass_filter", 
+        "high_pass_filter", "band_pass_filter", "impedance_matching",
+        "push_pull_amp", "differential_amp", "current_mirror"
+    ]:
+        available = ["resistor_divider", "common_emitter_amp", "common_collector_amp",
+                     "common_base_amp", "lc_oscillator", "low_pass_filter", 
+                     "high_pass_filter", "band_pass_filter", "impedance_matching",
+                     "push_pull_amp", "differential_amp", "current_mirror"]
+        return f"Error: Unsupported circuit type. Available: {', '.join(available)}"
+    
+    if components is None:
+        components = {}
+    
+    if circuit_type == "resistor_divider":
+        return generate_resistor_divider(components, labels)
+    elif circuit_type == "common_emitter_amp":
+        return generate_common_emitter_amp(components, labels)
+    elif circuit_type == "common_collector_amp":
+        return generate_common_collector_amp(components, labels)
+    elif circuit_type == "common_base_amp":
+        return generate_common_base_amp(components, labels)
+    elif circuit_type == "lc_oscillator":
+        return generate_lc_oscillator(components, labels)
+    elif circuit_type == "low_pass_filter":
+        return generate_low_pass_filter(components, labels)
+    elif circuit_type == "high_pass_filter":
+        return generate_high_pass_filter(components, labels)
+    elif circuit_type == "band_pass_filter":
+        return generate_band_pass_filter(components, labels)
+    elif circuit_type == "impedance_matching":
+        return generate_impedance_matching(components, labels)
+    elif circuit_type == "push_pull_amp":
+        return generate_push_pull_amp(components, labels)
+    elif circuit_type == "differential_amp":
+        return generate_differential_amp(components, labels)
+    elif circuit_type == "current_mirror":
+        return generate_current_mirror(components, labels)
+    
+    return "Error: Circuit generation failed."
+
+
+def generate_resistor_divider(components: dict, labels: bool) -> str:
+    """Generate resistor divider schematic."""
+    r1 = components.get("R1", "R1")
+    r2 = components.get("R2", "R2")
+    vin = components.get("Vin", "Vin")
+    vout = components.get("Vout", "Vout")
+    
+    schematic = []
+    schematic.append("  +----[R]----+")
+    if labels:
+        schematic.append(f"  | {r1}      |")
+    schematic.append("  |           |")
+    schematic.append(f" {vin} o------o {vout}")
+    schematic.append("  |           |")
+    if labels:
+        schematic.append(f"  | {r2}      |")
+    schematic.append("  +----[R]----+")
+    schematic.append("       GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_common_emitter_amp(components: dict, labels: bool) -> str:
+    """Generate common emitter amplifier schematic."""
+    vcc = components.get("VCC", "VCC")
+    rc = components.get("RC", "RC")
+    re = components.get("RE", "RE")
+    r1 = components.get("R1", "R1")
+    r2 = components.get("R2", "R2")
+    cin = components.get("Cin", "Cin")
+    cout = components.get("Cout", "Cout")
+    
+    schematic = []
+    schematic.append("        +----[R]----+----||----o Output")
+    if labels:
+        schematic.append(f"        | {rc}       | {cout}")
+    schematic.append("        |           |")
+    schematic.append("       C        B    |")
+    schematic.append("  +----|        |----o")
+    if labels:
+        schematic.append(f"  | {r1}   |        |")
+    schematic.append("  |    [ ]   |")
+    schematic.append("  |    >-|   |")
+    schematic.append("  |    [ ]   |")
+    if labels:
+        schematic.append(f"  | {r2}   |        |")
+    schematic.append("  +----[R]----+----||----o GND")
+    if labels:
+        schematic.append(f"        {re}       {cin}")
+    schematic.append("        |           |")
+    schematic.append(f"       {vcc} o-------o Input")
+    
+    return "\n".join(schematic)
+
+
+def generate_common_collector_amp(components: dict, labels: bool) -> str:
+    """Generate common collector (emitter follower) amplifier schematic."""
+    vcc = components.get("VCC", "VCC")
+    rc = components.get("RC", "RC")
+    re = components.get("RE", "RE")
+    
+    schematic = []
+    schematic.append(f"       {vcc}")
+    schematic.append("        o")
+    schematic.append("        |")
+    if labels:
+        schematic.append(f"       {rc}")
+    schematic.append("       [R]")
+    schematic.append("        |")
+    schematic.append("        o----+---- Output")
+    schematic.append("             |")
+    schematic.append("            C|")
+    schematic.append("  Input o----|>")
+    schematic.append("             |")
+    schematic.append("            E|")
+    if labels:
+        schematic.append(f"           {re}")
+    schematic.append("           [R]")
+    schematic.append("            |")
+    schematic.append("           GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_common_base_amp(components: dict, labels: bool) -> str:
+    """Generate common base amplifier schematic."""
+    vcc = components.get("VCC", "VCC")
+    rc = components.get("RC", "RC")
+    re = components.get("RE", "RE")
+    
+    schematic = []
+    schematic.append(f"       {vcc}")
+    schematic.append("        o")
+    schematic.append("        |")
+    if labels:
+        schematic.append(f"       {rc}")
+    schematic.append("       [R]")
+    schematic.append("        |")
+    schematic.append("        o----+---- Output")
+    schematic.append("             |")
+    schematic.append("            C|")
+    schematic.append("  Input o----B|")
+    schematic.append("             |")
+    schematic.append("            >-|")
+    schematic.append("             |")
+    schematic.append("            E|")
+    if labels:
+        schematic.append(f"           {re}")
+    schematic.append("           [R]")
+    schematic.append("            |")
+    schematic.append("           GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_lc_oscillator(components: dict, labels: bool) -> str:
+    """Generate LC oscillator schematic."""
+    l = components.get("L", "L")
+    c1 = components.get("C1", "C1")
+    c2 = components.get("C2", "C2")
+    
+    schematic = []
+    schematic.append("          +----||----+")
+    if labels:
+        schematic.append(f"          | {c1}    |")
+    schematic.append("          |       |")
+    schematic.append("         GND     [ ]")
+    schematic.append("                 >-|")
+    schematic.append("          |     [ ]")
+    schematic.append("          |       |")
+    if labels:
+        schematic.append(f"         {l}      {c2}")
+    schematic.append("        [L]     ||")
+    schematic.append("          |       |")
+    schematic.append("         GND     GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_low_pass_filter(components: dict, labels: bool) -> str:
+    """Generate low pass filter schematic."""
+    l = components.get("L", "L")
+    c = components.get("C", "C")
+    
+    schematic = []
+    schematic.append("  Input o----[L]----+----||----o Output")
+    if labels:
+        schematic.append(f"         {l}       | {c}")
+    schematic.append("                   |")
+    schematic.append("                  GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_high_pass_filter(components: dict, labels: bool) -> str:
+    """Generate high pass filter schematic."""
+    l = components.get("L", "L")
+    c = components.get("C", "C")
+    
+    schematic = []
+    schematic.append("  Input o----||----+----[L]----o Output")
+    if labels:
+        schematic.append(f"         {c}       | {l}")
+    schematic.append("                   |")
+    schematic.append("                  GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_band_pass_filter(components: dict, labels: bool) -> str:
+    """Generate band pass filter schematic."""
+    l1 = components.get("L1", "L1")
+    l2 = components.get("L2", "L2")
+    c1 = components.get("C1", "C1")
+    c2 = components.get("C2", "C2")
+    
+    schematic = []
+    schematic.append("  Input o----||----[L]----+----||----o Output")
+    if labels:
+        schematic.append(f"         {c1}   {l1}      | {c2}")
+    schematic.append("                          |")
+    if labels:
+        schematic.append(f"                         {l2}")
+    schematic.append("                         [L]")
+    schematic.append("                          |")
+    schematic.append("                         GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_impedance_matching(components: dict, labels: bool) -> str:
+    """Generate impedance matching network schematic."""
+    l = components.get("L", "L")
+    c = components.get("C", "C")
+    z_source = components.get("Z_source", "Zs")
+    z_load = components.get("Z_load", "Zl")
+    
+    schematic = []
+    schematic.append(f"  {z_source} o----[L]----+----||----o {z_load}")
+    if labels:
+        schematic.append(f"         {l}       | {c}")
+    schematic.append("                   |")
+    schematic.append("                  GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_push_pull_amp(components: dict, labels: bool) -> str:
+    """Generate push-pull amplifier schematic."""
+    vcc = components.get("VCC", "VCC")
+    
+    schematic = []
+    schematic.append(f"              {vcc}")
+    schematic.append("               o")
+    schematic.append("               |")
+    schematic.append("              [R]")
+    schematic.append("               |")
+    schematic.append("               o")
+    schematic.append("               |")
+    schematic.append("              C|>")
+    schematic.append("  Input o----B|>")
+    schematic.append("              E|>")
+    schematic.append("               |")
+    schematic.append("              GND")
+    schematic.append("               |")
+    schematic.append("              C|>")
+    schematic.append("             E|>")
+    schematic.append("               |")
+    schematic.append("              [R]")
+    schematic.append("               |")
+    schematic.append("              GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_differential_amp(components: dict, labels: bool) -> str:
+    """Generate differential amplifier schematic."""
+    vcc = components.get("VCC", "VCC")
+    re = components.get("RE", "RE")
+    
+    schematic = []
+    schematic.append(f"       {vcc}")
+    schematic.append("        o")
+    schematic.append("        |")
+    schematic.append("       [R]")
+    schematic.append("        |")
+    schematic.append("        o----+----+----o")
+    schematic.append("             |    |")
+    schematic.append("            C|   C|")
+    schematic.append("  + o-------B|   B|-------o -")
+    schematic.append("             |    |")
+    schematic.append("            >-|  >-|")
+    schematic.append("             |    |")
+    schematic.append("            E|   E|")
+    if labels:
+        schematic.append(f"           {re}")
+    schematic.append("           [R]")
+    schematic.append("            |")
+    schematic.append("           GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_current_mirror(components: dict, labels: bool) -> str:
+    """Generate current mirror schematic."""
+    
+    schematic = []
+    schematic.append("       VCC")
+    schematic.append("        o")
+    schematic.append("        |")
+    schematic.append("       [R]")
+    schematic.append("        |")
+    schematic.append("        o----+----o Output")
+    schematic.append("             |")
+    schematic.append("            C|>")
+    schematic.append("             |>")
+    schematic.append("            B|>")
+    schematic.append("             |>")
+    schematic.append("            E|>")
+    schematic.append("             |")
+    schematic.append("            [R]")
+    schematic.append("             |")
+    schematic.append("            GND")
+    
+    return "\n".join(schematic)

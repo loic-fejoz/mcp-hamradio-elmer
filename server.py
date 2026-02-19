@@ -8,8 +8,8 @@ from logic import (
     ohm_law_logic,
     impedance_matching_network_logic,
     amplifier_bias_calculator_logic,
-    electronic_schematic_generator_logic
 )
+from diagrams import electronic_schematic_generator_logic
 
 
 # Initialize FastMCP
