@@ -202,6 +202,54 @@ class TestElectronicSchematicGenerator:
         assert "GND" in result
         assert "Output" in result
 
+    def test_pi_filter(self):
+        result = electronic_schematic_generator_logic("pi_filter")
+        assert "[L]" in result
+        assert "[C1]" in result
+        assert "[C2]" in result
+        assert "GND" in result
+
+    def test_t_filter(self):
+        result = electronic_schematic_generator_logic("t_filter")
+        assert "[L1]" in result
+        assert "[L2]" in result
+        assert "[C]" in result
+        assert "GND" in result
+
+    def test_bridge_rectifier(self):
+        result = electronic_schematic_generator_logic("bridge_rectifier")
+        assert "AC1" in result
+        assert "AC2" in result
+        assert "/ \\" in result
+        assert "---" in result
+
+    def test_half_wave_rectifier(self):
+        result = electronic_schematic_generator_logic("half_wave_rectifier")
+        assert "AC" in result
+        assert "|>|" in result
+        assert "DC Out" in result
+        assert "GND" in result
+
+    def test_zener_regulator(self):
+        result = electronic_schematic_generator_logic("zener_regulator")
+        assert "Vin" in result
+        assert "Vout" in result
+        assert "(Zener)" in result
+        assert "GND" in result
+
+    def test_superhet_receiver(self):
+        result = electronic_schematic_generator_logic("superhet_receiver")
+        assert "Ant" in result
+        assert "Mixer" in result
+        assert "IF Filter" in result
+        assert "VFO/LO" in result
+
+    def test_dipole_antenna(self):
+        result = electronic_schematic_generator_logic("dipole_antenna")
+        assert "Coax" in result
+        assert "λ/2" in result
+        assert "Transmitter" in result
+
     def test_error_unsupported_circuit(self):
         result = electronic_schematic_generator_logic("invalid_circuit")
         assert "Error: Unsupported circuit type" in result

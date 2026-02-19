@@ -21,12 +21,16 @@ def electronic_schematic_generator_logic(
         "resistor_divider", "common_emitter_amp", "common_collector_amp",
         "common_base_amp", "lc_oscillator", "low_pass_filter", 
         "high_pass_filter", "band_pass_filter", "impedance_matching",
-        "push_pull_amp", "differential_amp", "current_mirror"
+        "push_pull_amp", "differential_amp", "current_mirror",
+        "pi_filter", "t_filter", "bridge_rectifier", "half_wave_rectifier",
+        "zener_regulator", "superhet_receiver", "dipole_antenna"
     ]:
         available = ["resistor_divider", "common_emitter_amp", "common_collector_amp",
                      "common_base_amp", "lc_oscillator", "low_pass_filter", 
                      "high_pass_filter", "band_pass_filter", "impedance_matching",
-                     "push_pull_amp", "differential_amp", "current_mirror"]
+                     "push_pull_amp", "differential_amp", "current_mirror",
+                     "pi_filter", "t_filter", "bridge_rectifier", "half_wave_rectifier",
+                     "zener_regulator", "superhet_receiver", "dipole_antenna"]
         return f"Error: Unsupported circuit type. Available: {', '.join(available)}"
     
     if components is None:
@@ -56,6 +60,20 @@ def electronic_schematic_generator_logic(
         return generate_differential_amp(components, labels)
     elif circuit_type == "current_mirror":
         return generate_current_mirror(components, labels)
+    elif circuit_type == "pi_filter":
+        return generate_pi_filter(components, labels)
+    elif circuit_type == "t_filter":
+        return generate_t_filter(components, labels)
+    elif circuit_type == "bridge_rectifier":
+        return generate_bridge_rectifier(components, labels)
+    elif circuit_type == "half_wave_rectifier":
+        return generate_half_wave_rectifier(components, labels)
+    elif circuit_type == "zener_regulator":
+        return generate_zener_regulator(components, labels)
+    elif circuit_type == "superhet_receiver":
+        return generate_superhet_receiver(components, labels)
+    elif circuit_type == "dipole_antenna":
+        return generate_dipole_antenna(components, labels)
     
     return "Error: Circuit generation failed."
 
@@ -343,5 +361,128 @@ def generate_current_mirror(components: dict, labels: bool) -> str:
     schematic.append("            [R]")
     schematic.append("             |")
     schematic.append("            GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_pi_filter(components: dict, labels: bool) -> str:
+    """Generate Pi filter schematic."""
+    l = components.get("L", "L")
+    c1 = components.get("C1", "C1")
+    c2 = components.get("C2", "C2")
+    
+    schematic = []
+    schematic.append("            [L]")
+    schematic.append(f"  Input o---[MMM]---+---o Output")
+    if labels:
+        schematic.append(f"            {l}     |")
+    schematic.append("         |         |")
+    schematic.append("        [C1]      [C2]")
+    if labels:
+        schematic.append(f"        {c1}       {c2}")
+    schematic.append("         |         |")
+    schematic.append("        GND       GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_t_filter(components: dict, labels: bool) -> str:
+    """Generate T filter schematic."""
+    l1 = components.get("L1", "L1")
+    l2 = components.get("L2", "L2")
+    c = components.get("C", "C")
+    
+    schematic = []
+    schematic.append("      [L1]      [L2]")
+    schematic.append(f"  In o-[MMM]--+--[MMM]-o Out")
+    if labels:
+        schematic.append(f"       {l1}     |    {l2}")
+    schematic.append("              |")
+    schematic.append("             [C]")
+    if labels:
+        schematic.append(f"             {c}")
+    schematic.append("              |")
+    schematic.append("             GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_bridge_rectifier(components: dict, labels: bool) -> str:
+    """Generate bridge rectifier schematic."""
+    schematic = []
+    schematic.append("          AC1")
+    schematic.append("           o")
+    schematic.append("           |")
+    schematic.append("       +---+---+")
+    schematic.append("       |       |")
+    schematic.append("      / \\     / \\")
+    schematic.append("      ---     ---")
+    schematic.append("       |       |")
+    schematic.append("  +----+-------+----+")
+    schematic.append("  |    |       |    |")
+    schematic.append(" / \\  / \\     / \\  / \\")
+    schematic.append(" ---  ---     ---  ---")
+    schematic.append("  |    |       |    |")
+    schematic.append("  +----+---+---+----+")
+    schematic.append("           |")
+    schematic.append("           o")
+    schematic.append("          AC2")
+    
+    return "\n".join(schematic)
+
+
+def generate_half_wave_rectifier(components: dict, labels: bool) -> str:
+    """Generate half-wave rectifier schematic."""
+    schematic = []
+    schematic.append("  AC o---|>|---+---o DC Out")
+    schematic.append("               |")
+    schematic.append("              [C]")
+    schematic.append("               |")
+    schematic.append("  AC o---------+---o GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_zener_regulator(components: dict, labels: bool) -> str:
+    """Generate Zener regulator schematic."""
+    rs = components.get("Rs", "Rs")
+    vz = components.get("Vz", "Vz")
+    
+    schematic = []
+    schematic.append(f"  Vin o---[Rs]---+---o Vout")
+    if labels:
+        schematic.append(f"          {rs}    |")
+    schematic.append("                / \\")
+    schematic.append("                --- (Zener)")
+    if labels:
+        schematic.append(f"                {vz}")
+    schematic.append("                 |")
+    schematic.append("                GND")
+    
+    return "\n".join(schematic)
+
+
+def generate_superhet_receiver(components: dict, labels: bool) -> str:
+    """Generate superheterodyne receiver block diagram."""
+    schematic = []
+    schematic.append("  Ant -> [RF Amp] -> [Mixer] -> [IF Filter] -> [IF Amp] -> [Det] -> [AF]")
+    schematic.append("                        ^")
+    schematic.append("                        |")
+    schematic.append("                     [VFO/LO]")
+    
+    return "\n".join(schematic)
+
+
+def generate_dipole_antenna(components: dict, labels: bool) -> str:
+    """Generate dipole antenna schematic."""
+    l = components.get("Length", "λ/2")
+    
+    schematic = []
+    schematic.append(f"   <---------- {l} ---------->")
+    schematic.append("   ________________  ________________")
+    schematic.append("                   ||")
+    schematic.append("                   || (Coax)")
+    schematic.append("                   ||")
+    schematic.append("                [Transmitter]")
     
     return "\n".join(schematic)
