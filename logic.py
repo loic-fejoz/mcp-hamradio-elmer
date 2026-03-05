@@ -1,5 +1,4 @@
 import math
-import cmath
 
 def calculate_impedance_logic(frequency_mhz: float, l_uh: float | None = None, c_pf: float | None = None, r_ohms: float | None = None) -> str:
     """
@@ -20,8 +19,8 @@ def calculate_impedance_logic(frequency_mhz: float, l_uh: float | None = None, c
     if l_uh is not None:
         if l_uh < 0:
             return "Error: Inductance must be non-negative."
-        l = l_uh * 1e-6 # Convert to Henry
-        xl = 2 * math.pi * f * l
+        l_h = l_uh * 1e-6 # Convert to Henry
+        xl = 2 * math.pi * f * l_h
         result = f"Inductive Reactance (XL): {xl:.2f} Ohms"
         
         # Calculate Q-factor if resistance is provided
@@ -58,11 +57,11 @@ def calculate_resonance_logic(l_uh: float, c_pf: float) -> str:
     if l_uh <= 0 or c_pf <= 0:
         return "Error: Inductance and Capacitance must be positive."
 
-    l = l_uh * 1e-6
+    l_h = l_uh * 1e-6
     c = c_pf * 1e-12
     
     try:
-        f0_hz = 1 / (2 * math.pi * math.sqrt(l * c))
+        f0_hz = 1 / (2 * math.pi * math.sqrt(l_h * c))
         f0_mhz = f0_hz / 1e6
         return f"Resonance Frequency: {f0_mhz:.4f} MHz"
     except ValueError:
@@ -215,7 +214,7 @@ def impedance_matching_network_logic(f_mhz: float, z_source: float, z_load: floa
         return "Error: Frequency and impedances must be positive."
     
     if topology not in ["L-network", "Pi-network", "T-network"]:
-        return f"Error: Unsupported topology. Supported: L-network, Pi-network, T-network"
+        return "Error: Unsupported topology. Supported: L-network, Pi-network, T-network"
     
     f = f_mhz * 1e6  # Convert to Hz
     omega = 2 * math.pi * f

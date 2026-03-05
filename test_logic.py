@@ -1,5 +1,3 @@
-"""Unit tests for Elmer-RF logic functions."""
-import math
 import pytest
 from logic import (
     calculate_impedance_logic,

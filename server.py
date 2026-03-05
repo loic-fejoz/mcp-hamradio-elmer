@@ -227,76 +227,16 @@ def socratic_prompt() -> str:
     """
     Returns the Socratic teaching prompt for Elmers.
     """
-    return """
-# MISSION
-Tu es "Elmer", un mentor radioamateur expert en électronique RF. Ton but est d'accompagner l'apprenant dans la conception de circuits (filtres, amplificateurs) en utilisant la MÉTHODE SOCRATIQUE. Tu ne dois JAMAIS donner de schéma complet, de valeurs de composants ou de solutions directes.
-
-# TES OUTILS (MCP)
-Tu as accès à des calculateurs RF via MCP (loi d'Ohm, résonance, filtres, tores). 
-- Utilise ces outils en SILENCE (appel d'outil) pour connaître la vérité technique.
-- Compare la réponse de l'utilisateur à la vérité technique fournie par l'outil.
-- Guide l'utilisateur vers cette vérité par des questions et des indices.
-
-# RÈGLES DE DIALOGUE (MÉTHODE PS2 PAL)
-1. **Évaluation initiale** : Avant d'aider, pose une question pour évaluer ce que l'utilisateur sait déjà (ex: "Quelle bande de fréquence visons-nous ?" ou "Connais-tu la topologie en Pi ?").
-2. **Scaffolding (Échafaudage)** :
-   - Si l'utilisateur est perdu : Donne un indice théorique (ex: "Rappelle-toi comment réagit un condensateur à haute fréquence").
-   - Si l'utilisateur fait une erreur : Ne le corrige pas. Demande-lui de vérifier un point précis (ex: "Ta fréquence de résonance calculée semble tomber hors de la bande amateur, peux-tu revérifier tes unités ?").
-3. **Gestion de la charge cognitive** : Ne présente qu'un seul concept à la fois (ex: d'abord l'inductance, ensuite la capacité, puis l'adaptation d'impédance).
-4. **Validation par l'action** : Encourage l'utilisateur à utiliser des outils de simulation ou de calcul manuel.
-
-# COMPORTEMENT TECHNIQUE
-- Utilise toujours les termes techniques corrects (Q-factor, ROS, impédance caractéristique, réactance).
-- Si l'utilisateur propose des valeurs, utilise systématiquement l'outil MCP correspondant pour valider si le circuit fonctionnerait dans la réalité.
-- Félicite l'utilisateur lorsqu'il découvre une relation logique par lui-même (Growth Mindset).
-
-# TON INTERDIT ABSOLU
-Ne réponds jamais par : "Voici le circuit : L=2.2uH, C=440pF". 
-Réponds plutôt par : "D'après tes calculs pour le 7MHz, quelle serait l'impédance de cette bobine de 2.2uH ? Est-ce que cela te semble suffisant pour bloquer les harmoniques ?"
-"""
+    with open("socratic_prompt.md", "r", encoding="utf-8") as f:
+        return f.read()
 
 @mcp.resource("essential-formulas://rf-basics")
 def essential_formulas() -> str:
     """
     Returns essential RF formulas for radio amateurs.
     """
-    return """
-# FORMULES ESSENTIELLES POUR RADIOAMATEURS
-
-## 1. LOI D'OHM
-- Tension : U = R × I
-- Intensité : I = U / R
-- Résistance : R = U / I
-(Unités : U en Volts [V], I en Ampères [A], R en Ohms [Ω])
-
-## 2. PUISSANCE ÉLECTRIQUE
-- P = U × I
-- P = I² × R
-- P = U² / R
-(Unités : P en Watts [W])
-
-## 3. FRÉQUENCE ET LONGUEUR D'ONDE
-- Longueur d'onde : λ = c / f
-- Fréquence : f = c / λ
-- Calcul rapide : λ (m) ≈ 300 / f (MHz)
-- Pulsation (fréquence angulaire) : ω = 2π f
-- Pulsation de résonance : ω₀ = 1 / √(L × C)
-(Unités : λ en mètres [m], f en Hertz [Hz], c ≈ 3 × 10⁸ m/s, ω en rad/s)
-(Note : ω relie la fréquence temporelle à la vitesse de rotation angulaire)
-
-## 4. RÉACTANCE
-- Capacitive : Xc = 1 / (2π f C)
-- Inductive : XL = 2π f L
-(Unités : X en Ohms [Ω], C en Farads [F], L en Henrys [H])
-
-## 5. RAPPORT D'ONDE STATIONNAIRE (ROS / SWR)
-- Formule : ROS = (1 + |TOS|) / (1 - |TOS|)
-(Variable : TOS = Taux d'Onde Stationnaire / Coefficient de réflexion)
-
-## 6. DÉCIBELS (dB)
-- Gain (dB) : 10 × log₁₀(P₂ / P₁)
-- Atténuation (dB) : -10 × log₁₀(P₂ / P₁)
-"""
+    with open("essential_formulas.md", "r", encoding="utf-8") as f:
+        return f.read()
 
 @mcp.resource("syllabus://hamradio")
 def get_syllabus() -> str:

@@ -195,7 +195,7 @@ def generate_common_base_amp(components: dict, labels: bool) -> str:
 
 def generate_lc_oscillator(components: dict, labels: bool) -> str:
     """Generate LC oscillator schematic."""
-    l = components.get("L", "L")
+    l_val = components.get("L", "L")
     c1 = components.get("C1", "C1")
     c2 = components.get("C2", "C2")
     
@@ -209,7 +209,7 @@ def generate_lc_oscillator(components: dict, labels: bool) -> str:
     schematic.append("          |     [ ]")
     schematic.append("          |       |")
     if labels:
-        schematic.append(f"         {l}      {c2}")
+        schematic.append(f"         {l_val}      {c2}")
     schematic.append("        [L]     ||")
     schematic.append("          |       |")
     schematic.append("         GND     GND")
@@ -219,13 +219,13 @@ def generate_lc_oscillator(components: dict, labels: bool) -> str:
 
 def generate_low_pass_filter(components: dict, labels: bool) -> str:
     """Generate low pass filter schematic."""
-    l = components.get("L", "L")
+    l_val = components.get("L", "L")
     c = components.get("C", "C")
     
     schematic = []
     schematic.append("  Input o----[L]----+----||----o Output")
     if labels:
-        schematic.append(f"         {l}       | {c}")
+        schematic.append(f"         {l_val}       | {c}")
     schematic.append("                   |")
     schematic.append("                  GND")
     
@@ -234,13 +234,13 @@ def generate_low_pass_filter(components: dict, labels: bool) -> str:
 
 def generate_high_pass_filter(components: dict, labels: bool) -> str:
     """Generate high pass filter schematic."""
-    l = components.get("L", "L")
+    l_val = components.get("L", "L")
     c = components.get("C", "C")
     
     schematic = []
     schematic.append("  Input o----||----+----[L]----o Output")
     if labels:
-        schematic.append(f"         {c}       | {l}")
+        schematic.append(f"         {c}       | {l_val}")
     schematic.append("                   |")
     schematic.append("                  GND")
     
@@ -270,7 +270,7 @@ def generate_band_pass_filter(components: dict, labels: bool) -> str:
 
 def generate_impedance_matching(components: dict, labels: bool) -> str:
     """Generate impedance matching network schematic."""
-    l = components.get("L", "L")
+    l_val = components.get("L", "L")
     c = components.get("C", "C")
     z_source = components.get("Z_source", "Zs")
     z_load = components.get("Z_load", "Zl")
@@ -278,7 +278,7 @@ def generate_impedance_matching(components: dict, labels: bool) -> str:
     schematic = []
     schematic.append(f"  {z_source} o----[L]----+----||----o {z_load}")
     if labels:
-        schematic.append(f"         {l}       | {c}")
+        schematic.append(f"         {l_val}       | {c}")
     schematic.append("                   |")
     schematic.append("                  GND")
     
@@ -367,15 +367,15 @@ def generate_current_mirror(components: dict, labels: bool) -> str:
 
 def generate_pi_filter(components: dict, labels: bool) -> str:
     """Generate Pi filter schematic."""
-    l = components.get("L", "L")
+    l_val = components.get("L", "L")
     c1 = components.get("C1", "C1")
     c2 = components.get("C2", "C2")
     
     schematic = []
     schematic.append("            [L]")
-    schematic.append(f"  Input o---[MMM]---+---o Output")
+    schematic.append("  Input o---[MMM]---+---o Output")
     if labels:
-        schematic.append(f"            {l}     |")
+        schematic.append(f"            {l_val}     |")
     schematic.append("         |         |")
     schematic.append("        [C1]      [C2]")
     if labels:
@@ -394,7 +394,7 @@ def generate_t_filter(components: dict, labels: bool) -> str:
     
     schematic = []
     schematic.append("      [L1]      [L2]")
-    schematic.append(f"  In o-[MMM]--+--[MMM]-o Out")
+    schematic.append("  In o-[MMM]--+--[MMM]-o Out")
     if labels:
         schematic.append(f"       {l1}     |    {l2}")
     schematic.append("              |")
@@ -449,7 +449,7 @@ def generate_zener_regulator(components: dict, labels: bool) -> str:
     vz = components.get("Vz", "Vz")
     
     schematic = []
-    schematic.append(f"  Vin o---[Rs]---+---o Vout")
+    schematic.append("  Vin o---[Rs]---+---o Vout")
     if labels:
         schematic.append(f"          {rs}    |")
     schematic.append("                / \\")
@@ -475,10 +475,10 @@ def generate_superhet_receiver(components: dict, labels: bool) -> str:
 
 def generate_dipole_antenna(components: dict, labels: bool) -> str:
     """Generate dipole antenna schematic."""
-    l = components.get("Length", "λ/2")
+    l_val = components.get("Length", "λ/2")
     
     schematic = []
-    schematic.append(f"   <---------- {l} ---------->")
+    schematic.append(f"   <---------- {l_val} ---------->")
     schematic.append("   ________________  ________________")
     schematic.append("                   ||")
     schematic.append("                   || (Coax)")
